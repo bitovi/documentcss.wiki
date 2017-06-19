@@ -6,6 +6,13 @@ The only thing you need to create a theme is a single HTML file named `layout.st
 2. In your DocumentJS config file, specify the path to your new theme: `"theme": "/src/styleguide/my-theme"`
 3. Create a basic HTML file inside with a `layout.stache` extension and include the `{{{content}}}` tag somewhere.
 
+Your file structure should look like this:
+```
+/src/styleguide/my-theme
+ └─layout.stache
+```
+
+Your `layout.stache` should look like this:
 ```
 <html>
 <head>
