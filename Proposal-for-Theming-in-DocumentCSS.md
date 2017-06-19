@@ -112,17 +112,27 @@ By default, if DocumentJS doesn't detect these tag-specific templates in your th
  
 # Creating a new menu
 
-You can create custom menus besides the default menu generated from the docs. To create a custom menu, you need to define a menu group in your project and then create a stache file with that name. 
+You can create custom menus besides the default menu generated from the docs. This allows you to have different menus for the top bar, footer, or sidebar by linking to existing pages. 
+
+To create a custom menu, you need to define a menu group somewhere in your project and then create a stache file with that name. 
  
-For example:
+For example, create a markdown file inside your project's documentation with the following:
+```
+@menu top-nav Top Navigation
+```
+This creates the menu group. 
+
+Next, in your documentation add that page to the menu much in same way you would declare a parent item:
 
 ```
-@menu top-nav
+@page style-guide 0 Style Guide
+@menu top-nav 1 Styles
 ```
+This creates a new menu called `top-nav` with a single menu item titled "Styles" that links to the "Style Guide" page.
+
+To include this menu in your theme, use the `{{{menu top-nav}}}` tag and DocumentJS will output the default `<ul>` structure to render the menu. 
  
-To include this menu in your page, use the `{{{menu top-nav}}}` tag. 
- 
-Then create a custom menu output, create a `top-nav.stache` file. 
+To create a custom menu output, create a `top-nav.stache` file and add your custom HTML for that menu, similar to how you create a custom menu template. 
  
 # CSS or Less
 
