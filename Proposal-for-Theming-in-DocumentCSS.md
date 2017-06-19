@@ -110,9 +110,9 @@ Whereas `page.stache` could use this HTML:
  
 By default, if DocumentJS doesn't detect these tag-specific templates in your theme folder, it will generate docs using the default `layout.stache` file. 
  
-# Creating a new menu
+# Creating a custom menu
 
-You can create custom menus besides the default menu generated from the docs. This allows you to have different menus for the top bar, footer, or sidebar by linking to existing pages. 
+You can create custom menus besides the default menu generated from the docs. This allows you to have different menus for the top bar, footer, or sidebar by linking to existing pages. Custom menus are similar to groups.
 
 To create a custom menu, you need to define a menu group somewhere in your project and then create a stache file with that name. 
  
