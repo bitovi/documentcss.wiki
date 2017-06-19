@@ -13,7 +13,7 @@ The only thing you need to create a theme is a single HTML file named `layout.st
 
 Your file structure should look like this:
 ```
-/src/styleguide/my-theme
+/src/styleguide/my-theme/
  └─layout.stache
 ```
 
@@ -55,32 +55,64 @@ To add a menu, all you have to do is add the `{{{menu}}}` tag somewhere in your 
 
 You can customize the output of this menu by creating a menu.stache file inside your theme folder. To create custom HTML output for your menu, use `{{#each menuitem}}` with `{{{title}}}` and `{{{url}}}` tags. DocumentJS will loop through the template to create your custom menu. 
 
-Example menu.stache:
+Your file structure would look like this:
+```
+/src/styleguide/my-theme/
+ └─layout.stache
+ └─menu.stache
+```
+
+Example `menu.stache`:
 
 ```
 <ul>
    {{#each menuitem}}
-		<li>
-			<a href="{{urlTo name}}">{{title}}</a>
-		</li>
-		{{/each}}
+	<li>
+	   <a href="{{urlTo name}}">{{title}}</a>
+	</li>
+   {{/each}}
 </ul>
 ```
+*There is some additional complexity here that would need to be documented, because this does not account for parent / child menu items where the children would be inset. I assume this entire `menu.stache` gets called again for looping through children, but I don't know.*
  
 # Custom layouts by tag
 
-DocumentJS supports using a custom theme file for each page or tag type. For instance, you might want a `@style` type to use one theme file, while a `@page` type uses another. To create a custom layout for tags, simply create a new stache file for each tag or type. 
+You can use a different `.stache` template depending on the page or tag type. For instance, you might want a `@style` type to use a layout with a sidebar, while a `@page` doesn't display the sidebar. To create a custom layout like this, simply create a new stache file for each tag or type. 
  
-For instance: 
-- `style.stache`
-- `page.stache`
-- `api.stache `
+For instance `style.stache` could use this HTML:
+
+```
+<html>
+<head>
+   <title>My Great Documentation Site</title>
+</head>
+<body>
+   <h2>This is a Style</h2>
+   <div class="sidebar">{{{menu}}}</div>
+   <div class="content">{{{content}}}</div>
+</body>
+</html>
+```
+
+Whereas `page.stache` could use this HTML:
+
+```
+<html>
+<head>
+   <title>My Great Documentation Site</title>
+</head>
+<body>
+   <h2>This is a Page</h2>
+   <div class="content-full-width">{{{content}}}</div>
+</body>
+</html>
+```
  
-By default, if DocumentJS doesn't see these tag-specific templates it will render using the default `layout.stache` file. 
+By default, if DocumentJS doesn't detect these tag-specific templates in your theme folder, it will generate docs using the default `layout.stache` file. 
  
 # Creating a new menu
 
-You can create additional menus besides the default menu generated from the docs. To create a custom menu, you need to define a menu group in your project and then create a stache file with that name. 
+You can create custom menus besides the default menu generated from the docs. To create a custom menu, you need to define a menu group in your project and then create a stache file with that name. 
  
 For example:
 
