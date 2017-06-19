@@ -5,6 +5,17 @@ The only thing you need to create a theme is a single HTML file named `layout.st
 1. Create a theme folder inside your project and give it a name, "my-theme"
 2. In your DocumentJS config file, specify the path to your new theme: `"theme": "/src/styleguide/my-theme"`
 3. Create a basic HTML file inside with a `layout.stache` extension and include the `{{{content}}}` tag somewhere.
+
+```
+<html>
+<head>
+   <title>My Great Documentation Site</title>
+</head>
+<body>
+   {{{content}}}
+</body>
+</html>
+```
  
 Your new theme is now ready to be used! Run DocumentJS and you'll see your new theme being used. 
  
