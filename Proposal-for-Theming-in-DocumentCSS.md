@@ -75,7 +75,7 @@ Example `menu.stache`:
 ```
 *There is some additional complexity here that would need to be documented, because this does not account for parent / child menu items where the children would be inset. I assume this entire `menu.stache` gets called again for looping through children, but I don't know.*
 
-# Creating a custom menu
+## Creating a custom menu
 
 You can create custom menus besides the default menu generated from the docs. This allows you to have different menus for the top bar, footer, or sidebar by linking to existing pages. Custom menus are similar to groups.
 
@@ -159,20 +159,63 @@ And then your `layout.stache` file would look like this:
 </html>
 ```
 
+Your file structure would end up looking like this:
+
+```
+/src/styleguide/my-theme/
+ └─layout.stache
+ └─head.stache
+```
+
+Note: DocumentJS does not require or expect any specific templates other than `layout.stache` or templates named after tags, types, and menus. Be sure to avoid naming your template partials the same as an existing tag or menu, like `api.stache`, unless you want DocumentJS to use that template to generate the API docs.
+
 # Other Assets 
 
-DocumentJS will automatically copy any other theme files in the assets folder to your generated documentation. For instance, if you need images, fonts, or other external assets. Create an assets folder in the root of your theme folder. DocumentJS will copy over the entire contents. You can reference these in your docs using a relative path like, `assets/something.jpg`
+DocumentJS will automatically copy any other theme files in the `assets` folder to your generated documentation. For instance, if you need CSS, JS, images, fonts, or other external assets. Create an `assets` folder in the root of your theme folder and DocumentJS will copy over the entire contents. You can reference these in your docs using a relative path like, `assets/something.jpg`
 
-# CSS or Less
+For example, the entire `assets` folder will be copied to the generated site including subfolders:
 
-CSS or Less is not required to generate your template. You can include any CSS in the `<head>` of your template that you like and you can use other tools to compile and write your Sass or Less. 
- 
+```
+/src/styleguide/my-theme/
+ └─layout.stache
+ └─assets/
+  └─styles.css
+  └─js/jquery.js
+  └─img/logo.png
+```
+
+## CSS or Less
+
 If you want DocumentJS to compile your Less CSS, you must create a `styles.less` file in your theme folder. DocumentJS will automatically compile this for you when the docs are generated. To include this file in the `<head>` of your template, use `{{{head}}} `
+
+Your theme folder would look like this: 
+```
+/src/styleguide/my-theme/
+ └─layout.stache
+ └─styles.less
+```
+
+And your `layout.stache` might look like this:
+
+```
+<html>
+<head>
+   <title>My Great Documentation Site</title>
+   {{{head}}}
+</head>
+<body>
+   <div class="left-column">{{{menu}}}</div>
+   <div class="left-column">{{{content}}}</div>
+</body>
+</html>
+```
+  
+Note: A `styles.less` is not required to generate your template. You can include any CSS in the `<head>` of your template and you can use external tools to compile and write your Sass or Less. As long as the final files are in your `assets` folder, DocumentJS will copy them along with your theme when the site is generated. 
   
  
 # Additional tags
 
-DocumentJS supports a lot of tags for inclusion in many different parts of your docs. 
+DocumentJS supports a lot of tags for inclusion in many different parts of your docs. We should make a list of all of them so that people can find and use them in their template files! :)
  
 -`{{title}}`
 -`{{name}}`
