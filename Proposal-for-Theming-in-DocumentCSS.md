@@ -167,7 +167,7 @@ Your file structure would end up looking like this:
  └─head.stache
 ```
 
-Note: DocumentJS does not require or expect any specific templates other than `layout.stache` or templates named after tags, types, and menus. Be sure to avoid naming your template partials the same as an existing tag or menu, like `api.stache`, unless you want DocumentJS to use that template to generate the API docs.
+Note: DocumentJS does not require or expect any specific templates other than `layout.stache` or templates named after tags, types, and menus. Be sure to avoid naming your template partials the same as an existing tag or menu, like `api.stache`, unless you want DocumentJS to use that template to generate the API docs. [Click here for a full list of stache file names that DocumentJS looks for.]
 
 # Other Assets 
 
@@ -211,15 +211,25 @@ And your `layout.stache` might look like this:
 ```
   
 Note: A `styles.less` is not required to generate your template. You can include any CSS in the `<head>` of your template and you can use external tools to compile and write your Sass or Less. As long as the final files are in your `assets` folder, DocumentJS will copy them along with your theme when the site is generated. 
-  
+
+# What DocumentJS looks for in a theme folder
+
+Here is a list of everything that DocumentJS looks for in a theme folder:
+
+- `layout.stache` - this is the main template file and the only required file. If this file does not exist, DocumentJS will generate the site using the default theme and give an error in the terminal.
+- `styles.less` - if this file is present, DocumentJS will compile the Less CSS into a single, minified CSS file and include it in the `<head>` tag of the HTML template where `{{{head}}}` is declared.
+- `assets` (folder) - if this folder exists, DocumentJS will copy the entire folder (including sub-folders and files) to the generated docs. It will not modify the files.
+- `menu.stache` - not required, but if this file exists DocumentJS will use it to generate the default menu. 
+- `[type | tag].stache` - not required, but if DocumentJS finds a template file with the same name as an existing tag | type, it will use this template for that tag | type. For instance, a `@page` type will be generated using `page.stache`
+- `[menu-name].stache` - not required, but if DocumentJS finds a template file with the same name as a custom menu, it will use this template for that menu. For instance, `@menu top-nav`  will be generated using `top-nav.stache`
  
 # Additional tags
 
 DocumentJS supports a lot of tags for inclusion in many different parts of your docs. We should make a list of all of them so that people can find and use them in their template files! :)
  
--`{{title}}`
--`{{name}}`
--`{{version}}`
+- `{{title}}`
+- `{{name}}`
+- `{{version}}`
  
 # Demos
 
