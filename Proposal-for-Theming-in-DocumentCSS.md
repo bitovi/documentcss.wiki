@@ -212,7 +212,7 @@ And your `layout.stache` might look like this:
   
 Note: A `styles.less` is not required to generate your template. You can include any CSS in the `<head>` of your template and you can use external tools to compile and write your Sass or Less. As long as the final files are in your `assets` folder, DocumentJS will copy them along with your theme when the site is generated. 
 
-# DocumentJS Setup
+# DocumentJS Details
 
 ## What DocumentJS looks for in a theme folder
 
@@ -246,8 +246,7 @@ When a custom theme is defined, use the theme specific partials. If they don't e
   - Example, if there is no `menu.stache` in the theme folder, it uses a simple HTML `<ul>` to generate the menu.
     
 
-
-# Additional tags
+## Additional tags
 
 DocumentJS supports a lot of tags for inclusion in many different parts of your docs. We should make a list of all of them so that people can find and use them in their template files! :)
  
