@@ -212,17 +212,41 @@ And your `layout.stache` might look like this:
   
 Note: A `styles.less` is not required to generate your template. You can include any CSS in the `<head>` of your template and you can use external tools to compile and write your Sass or Less. As long as the final files are in your `assets` folder, DocumentJS will copy them along with your theme when the site is generated. 
 
-# What DocumentJS looks for in a theme folder
+# DocumentJS Setup
+
+## What DocumentJS looks for in a theme folder
 
 Here is a list of everything that DocumentJS looks for in a theme folder:
 
-- `layout.stache` - this is the main template file and the only required file. If this file does not exist, DocumentJS will generate the site using the default theme and give an error in the terminal.
+- `layout.stache` - **this is the main template file and the only required file**. If this file does not exist, DocumentJS will generate the site using the default theme and give an error in the terminal.
 - `styles.less` - if this file is present, DocumentJS will compile the Less CSS into a single, minified CSS file and include it in the `<head>` tag of the HTML template where `{{{head}}}` is declared.
 - `assets` (folder) - if this folder exists, DocumentJS will copy the entire folder (including sub-folders and files) to the generated docs. It will not modify the files.
 - `menu.stache` - not required, but if this file exists DocumentJS will use it to generate the default menu. 
 - `[type | tag].stache` - not required, but if DocumentJS finds a template file with the same name as an existing tag | type, it will use this template for that tag | type. For instance, a `@page` type will be generated using `page.stache`
 - `[menu-name].stache` - not required, but if DocumentJS finds a template file with the same name as a custom menu, it will use this template for that menu. For instance, `@menu top-nav`  will be generated using `top-nav.stache`
- 
+- Other existing default templates can be over-written. I do not have a full list, but stuff like types, signature, api, tag, etc...
+
+## How DocumentJS chooses a theme
+
+DocumentJS comes with a preinstalled "designed" theme (Default) as well as an un-styled set of template partials (Blanks). The default theme is intended to be a nice-looking theme that anyone could use. The blanks are intended to be basic HTML that should be styled. 
+
+**When DocumentJS uses the Default theme:**
+
+If there is a custom theme, use it. If not, use Default. 
+
+- When no theme is defined.
+- When a theme is defined, but it cannot be found or no `layout.stache` file exists. 
+  - Also, display an error in the terminal that the theme cannot be found, but don't stop the docs from being generated.
+
+**When DocumentJS uses a Blank template partial:**
+
+When a custom theme is defined, use the theme specific partials. If they don't exist, use a Blank.
+
+- When there is no specific stache file for the partial. 
+  - Example, if there is no `menu.stache` in the theme folder, it uses a simple HTML `<ul>` to generate the menu.
+    
+
+
 # Additional tags
 
 DocumentJS supports a lot of tags for inclusion in many different parts of your docs. We should make a list of all of them so that people can find and use them in their template files! :)
