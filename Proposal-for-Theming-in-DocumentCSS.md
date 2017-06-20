@@ -1,7 +1,7 @@
 This is a work-in-progress guide for a new themeing system in DocumentJS/CSS. 
 
-- [Create a new theme] (#create-a-new-theme) - making a blank theme from scratch
-- [Adding a menu] (#adding-a-menu) - using the default menu or making a custom one
+- [Create a new theme](#create-a-new-theme) - making a blank theme from scratch
+- [Adding a menu](#adding-a-menu) - using the default menu or making a custom one
 - [Custom layouts by tag](#custom-layouts-by-tag) - defining a different template for a different page type
 - [Including template files](#including-template-files) - breaking your theme into separate files
 - [Other assets](#other-assets) - including files like CSS, images, or JavaScript
