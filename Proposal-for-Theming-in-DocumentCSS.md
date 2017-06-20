@@ -74,6 +74,31 @@ Example `menu.stache`:
 </ul>
 ```
 *There is some additional complexity here that would need to be documented, because this does not account for parent / child menu items where the children would be inset. I assume this entire `menu.stache` gets called again for looping through children, but I don't know.*
+
+# Creating a custom menu
+
+You can create custom menus besides the default menu generated from the docs. This allows you to have different menus for the top bar, footer, or sidebar by linking to existing pages. Custom menus are similar to groups.
+
+To create a custom menu, you need to define a menu group somewhere in your project and then create a stache file with that name. 
+ 
+For example, create a markdown file inside your project's documentation with the following:
+```
+@menu top-nav Top Navigation
+```
+This creates the menu group. 
+
+Next, in your documentation add that page to the menu much in same way you would declare a parent item:
+
+```
+@page style-guide 0 Style Guide
+@menu top-nav 1 Styles
+```
+This creates a new menu called `top-nav` with a single menu item titled "Styles" that links to the "Style Guide" page.
+
+To include this menu in your theme, use the `{{{menu top-nav}}}` tag and DocumentJS will output the default `<ul>` structure to render the menu. 
+ 
+To create a custom menu output, create a `top-nav.stache` file and add your custom HTML for that menu, similar to how you create a custom menu template. 
+
  
 # Custom layouts by tag
 
@@ -110,45 +135,40 @@ Whereas `page.stache` could use this HTML:
  
 By default, if DocumentJS doesn't detect these tag-specific templates in your theme folder, it will generate docs using the default `layout.stache` file. 
  
-# Creating a custom menu
+# Including template files
 
-You can create custom menus besides the default menu generated from the docs. This allows you to have different menus for the top bar, footer, or sidebar by linking to existing pages. Custom menus are similar to groups.
+You can break up your templates into multiple files by including them inside any template using `{{> template-name.stache}}`.  This allows you to create re-usable templates that can be used throughout your theme and include it in each template using something like `{{> head.stache}}`. 
 
-To create a custom menu, you need to define a menu group somewhere in your project and then create a stache file with that name. 
- 
-For example, create a markdown file inside your project's documentation with the following:
-```
-@menu top-nav Top Navigation
-```
-This creates the menu group. 
-
-Next, in your documentation add that page to the menu much in same way you would declare a parent item:
+For example, you can create a common `head.stache` file that includes the HTML `<head>` tag and common wrapping containers like this: 
 
 ```
-@page style-guide 0 Style Guide
-@menu top-nav 1 Styles
+<html>
+<head>
+   <title>My Great Documentation Site</title>
+</head>
 ```
-This creates a new menu called `top-nav` with a single menu item titled "Styles" that links to the "Style Guide" page.
 
-To include this menu in your theme, use the `{{{menu top-nav}}}` tag and DocumentJS will output the default `<ul>` structure to render the menu. 
- 
-To create a custom menu output, create a `top-nav.stache` file and add your custom HTML for that menu, similar to how you create a custom menu template. 
- 
+And then your `layout.stache` file would look like this: 
+
+```
+{{> head.stache}}
+<body>
+   <div class="left-column">{{{menu}}}</div>
+   <div class="left-column">{{{content}}}</div>
+</body>
+</html>
+```
+
+# Other Assets 
+
+DocumentJS will automatically copy any other theme files in the assets folder to your generated documentation. For instance, if you need images, fonts, or other external assets. Create an assets folder in the root of your theme folder. DocumentJS will copy over the entire contents. You can reference these in your docs using a relative path like, `assets/something.jpg`
+
 # CSS or Less
 
 CSS or Less is not required to generate your template. You can include any CSS in the `<head>` of your template that you like and you can use other tools to compile and write your Sass or Less. 
  
 If you want DocumentJS to compile your Less CSS, you must create a `styles.less` file in your theme folder. DocumentJS will automatically compile this for you when the docs are generated. To include this file in the `<head>` of your template, use `{{{head}}} `
-
-# Other Assets 
-
-DocumentJS will automatically copy any other theme files in the assets folder to your generated documentation. For instance, if you need images, fonts, or other external assets. Create an assets folder in the root of your theme folder. DocumentJS will copy over the entire contents. You can reference these in your docs using a relative path like, `assets/something.jpg`
- 
-# Including other template files
-
-You can break your layouts into multiple file by including them inside any template using `{{> signature.stache}}`
- 
-In this way, you might create a common `header.stache` file that can be used across all of your templates and include it in each template using `{{> header.stache}}`
+  
  
 # Additional tags
 
